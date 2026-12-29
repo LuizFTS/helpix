@@ -1,0 +1,37 @@
+# Secrets and credentials
+*service-account*.json
+*firebase-adminsdk*.json
+.env
+.env.local
+.env.*.local
+!.env.example
+secrets/
+credentials/
+
+# Go / Wails build outputs
+apps/desktop/build/bin/
+apps/desktop/bin/
+tools/migrate/bin/
+*.exe
+*.dll
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Firebase local artifacts
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Flutter / Android generated local files (standard ignores also live in apps/mobile/.gitignore)
+apps/mobile/.dart_tool/
+apps/mobile/build/
+apps/mobile/.flutter-plugins*
+
+# OS / IDE
+Thumbs.db
+.DS_Store
+.vscode/settings.json

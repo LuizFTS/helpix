@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "dev": "your-helpix-dev-project-id",
+    "prod": "your-helpix-prod-project-id"
+  }
+}
