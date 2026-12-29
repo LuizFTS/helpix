@@ -1,0 +1,23 @@
+{
+  "columns": {
+    "year": "ANO",
+    "month": "MES",
+    "description": "DESCRIÇÃO",
+    "installmentNumber": "PARCELA ATUAL",
+    "installmentTotal": "PARCELA TOTAL",
+    "bank": "BANCO",
+    "amount": "VALOR",
+    "category": "CATEGORIA"
+  },
+  "incomeBanks": ["ENTRADAS"],
+  "accounts": {
+    "EMPRESTIMO": { "name": "Empréstimos", "kind": "loan" },
+    "PIX": { "name": "Pix", "kind": "pix" },
+    "NUBANK": { "name": "Nubank", "kind": "card" },
+    "ITAU": { "name": "Itaú", "kind": "card" },
+    "MERCADOPAGO": { "name": "Mercado Pago", "kind": "card" },
+    "SANTANDER": { "name": "Santander", "kind": "card" },
+    "INTER": { "name": "Inter", "kind": "card" }
+  },
+  "installmentTotals": {}
+}
