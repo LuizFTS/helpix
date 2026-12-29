@@ -1,0 +1,56 @@
+[
+  {
+    "fn": "addMonths",
+    "name": "vira o ano",
+    "input": {
+      "competence": "2026-12",
+      "n": 1
+    },
+    "expected": "2027-01"
+  },
+  {
+    "fn": "addMonths",
+    "name": "volta o ano",
+    "input": {
+      "competence": "2026-01",
+      "n": -1
+    },
+    "expected": "2025-12"
+  },
+  {
+    "fn": "addMonths",
+    "name": "24 meses",
+    "input": {
+      "competence": "2026-12",
+      "n": 24
+    },
+    "expected": "2028-12"
+  },
+  {
+    "fn": "dueDate",
+    "name": "normal",
+    "input": {
+      "competence": "2026-12",
+      "day": 18
+    },
+    "expected": "2026-12-18"
+  },
+  {
+    "fn": "dueDate",
+    "name": "fevereiro curto",
+    "input": {
+      "competence": "2027-02",
+      "day": 31
+    },
+    "expected": "2027-02-28"
+  },
+  {
+    "fn": "dueDate",
+    "name": "bissexto",
+    "input": {
+      "competence": "2028-02",
+      "day": 30
+    },
+    "expected": "2028-02-29"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "fn": "formatBRL",
+    "name": "milhares",
+    "input": {
+      "cents": 998432
+    },
+    "expected": "R$ 9.984,32"
+  },
+  {
+    "fn": "formatBRL",
+    "name": "um centavo",
+    "input": {
+      "cents": 1
+    },
+    "expected": "R$ 0,01"
+  },
+  {
+    "fn": "formatBRL",
+    "name": "zero",
+    "input": {
+      "cents": 0
+    },
+    "expected": "R$ 0,00"
+  },
+  {
+    "fn": "formatBRL",
+    "name": "negativo",
+    "input": {
+      "cents": -123456789
+    },
+    "expected": "-R$ 1.234.567,89"
+  },
+  {
+    "fn": "parseBRL",
+    "name": "simples",
+    "input": {
+      "text": "7,99"
+    },
+    "expected": 799
+  },
+  {
+    "fn": "parseBRL",
+    "name": "com simbolo e milhar",
+    "input": {
+      "text": " R$ 9.984,32 "
+    },
+    "expected": 998432
+  },
+  {
+    "fn": "parseBRL",
+    "name": "negativo antes do simbolo",
+    "input": {
+      "text": "-R$ 12,30"
+    },
+    "expected": -1230
+  },
+  {
+    "fn": "parseBRL",
+    "name": "negativo depois do simbolo",
+    "input": {
+      "text": "R$ -12,30"
+    },
+    "expected": -1230
+  },
+  {
+    "fn": "parseBRL",
+    "name": "sem centavos",
+    "input": {
+      "text": "240"
+    },
+    "expected": 24000
+  },
+  {
+    "fn": "parseBRL",
+    "name": "uma casa",
+    "input": {
+      "text": "1,5"
+    },
+    "expected": 150
+  },
+  {
+    "fn": "parseBRL",
+    "name": "ponto so de milhar",
+    "input": {
+      "text": "1.234"
+    },
+    "expected": 123400
+  },
+  {
+    "fn": "parseBRL",
+    "name": "ponto decimal e ambiguo",
+    "input": {
+      "text": "12.50"
+    },
+    "expected": null
+  },
+  {
+    "fn": "parseBRL",
+    "name": "tres casas",
+    "input": {
+      "text": "1,234"
+    },
+    "expected": null
+  },
+  {
+    "fn": "parseBRL",
+    "name": "vazio",
+    "input": {
+      "text": ""
+    },
+    "expected": null
+  },
+  {
+    "fn": "parseBRL",
+    "name": "texto",
+    "input": {
+      "text": "abc"
+    },
+    "expected": null
+  }
+]

@@ -1,0 +1,662 @@
+[
+  {
+    "fn": "splitInstallments",
+    "name": "exato",
+    "input": {
+      "totalCents": 24000,
+      "count": 3
+    },
+    "expected": [
+      8000,
+      8000,
+      8000
+    ]
+  },
+  {
+    "fn": "splitInstallments",
+    "name": "sobra vai para as primeiras",
+    "input": {
+      "totalCents": 10001,
+      "count": 3
+    },
+    "expected": [
+      3334,
+      3334,
+      3333
+    ]
+  },
+  {
+    "fn": "splitInstallments",
+    "name": "negativo soma igual",
+    "input": {
+      "totalCents": -1000,
+      "count": 3
+    },
+    "expected": [
+      -334,
+      -333,
+      -333
+    ]
+  },
+  {
+    "fn": "recurrenceMonths",
+    "name": "24 meses sem fim",
+    "input": {
+      "start": "2026-12",
+      "end": null
+    },
+    "expected": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05",
+      "2027-06",
+      "2027-07",
+      "2027-08",
+      "2027-09",
+      "2027-10",
+      "2027-11",
+      "2027-12",
+      "2028-01",
+      "2028-02",
+      "2028-03",
+      "2028-04",
+      "2028-05",
+      "2028-06",
+      "2028-07",
+      "2028-08",
+      "2028-09",
+      "2028-10",
+      "2028-11"
+    ]
+  },
+  {
+    "fn": "recurrenceMonths",
+    "name": "com fim",
+    "input": {
+      "start": "2026-11",
+      "end": "2027-01"
+    },
+    "expected": [
+      "2026-11",
+      "2026-12",
+      "2027-01"
+    ]
+  },
+  {
+    "fn": "recurrenceMonths",
+    "name": "fim antes do inicio",
+    "input": {
+      "start": "2026-11",
+      "end": "2026-10"
+    },
+    "expected": []
+  },
+  {
+    "fn": "followingInSeries",
+    "name": "plano: do mês em diante, nunca anteriores",
+    "input": {
+      "tx": {
+        "id": "p2",
+        "description": "Notebook",
+        "amountCents": 100,
+        "type": "expense",
+        "competence": "2026-11",
+        "date": null,
+        "accountId": "nu",
+        "categoryId": null,
+        "status": "pending",
+        "paidAt": null,
+        "planId": "p",
+        "installmentNumber": 2,
+        "installmentTotal": 3,
+        "recurrenceId": null,
+        "source": "sheet"
+      },
+      "transactions": [
+        {
+          "id": "p1",
+          "description": "Notebook",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-10",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": "p",
+          "installmentNumber": 1,
+          "installmentTotal": 3,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "p2",
+          "description": "Notebook",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-11",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": "p",
+          "installmentNumber": 2,
+          "installmentTotal": 3,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "p3",
+          "description": "Notebook",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": "p",
+          "installmentNumber": 3,
+          "installmentTotal": 3,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "outro",
+          "description": "Notebook",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": "q",
+          "installmentNumber": 2,
+          "installmentTotal": 3,
+          "recurrenceId": null,
+          "source": "sheet"
+        }
+      ]
+    },
+    "expected": [
+      "p2",
+      "p3"
+    ]
+  },
+  {
+    "fn": "followingInSeries",
+    "name": "recorrência",
+    "input": {
+      "tx": {
+        "id": "r2",
+        "description": "Netflix",
+        "amountCents": 100,
+        "type": "expense",
+        "competence": "2026-12",
+        "date": null,
+        "accountId": "nu",
+        "categoryId": null,
+        "status": "pending",
+        "paidAt": null,
+        "planId": null,
+        "installmentNumber": null,
+        "installmentTotal": null,
+        "recurrenceId": "r",
+        "source": "sheet"
+      },
+      "transactions": [
+        {
+          "id": "r1",
+          "description": "Netflix",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-11",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": null,
+          "installmentTotal": null,
+          "recurrenceId": "r",
+          "source": "sheet"
+        },
+        {
+          "id": "r2",
+          "description": "Netflix",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": null,
+          "installmentTotal": null,
+          "recurrenceId": "r",
+          "source": "sheet"
+        },
+        {
+          "id": "r3",
+          "description": "Netflix",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": null,
+          "installmentTotal": null,
+          "recurrenceId": "r",
+          "source": "sheet"
+        }
+      ]
+    },
+    "expected": [
+      "r2",
+      "r3"
+    ]
+  },
+  {
+    "fn": "followingInSeries",
+    "name": "planilha: junta por descrição sem o sufixo, conta e total",
+    "input": {
+      "tx": {
+        "id": "s4",
+        "description": "CAPA S26 - 4/6",
+        "amountCents": 100,
+        "type": "expense",
+        "competence": "2026-12",
+        "date": null,
+        "accountId": "nu",
+        "categoryId": null,
+        "status": "pending",
+        "paidAt": null,
+        "planId": null,
+        "installmentNumber": 4,
+        "installmentTotal": 6,
+        "recurrenceId": null,
+        "source": "sheet"
+      },
+      "transactions": [
+        {
+          "id": "s3",
+          "description": "CAPA S26 - 3/6",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-11",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 3,
+          "installmentTotal": 6,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "s4",
+          "description": "CAPA S26 - 4/6",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 4,
+          "installmentTotal": 6,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "s5",
+          "description": "CAPA S26 - 5/6",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 5,
+          "installmentTotal": 6,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "s6",
+          "description": "CAPA S26 - 6/6",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-02",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 6,
+          "installmentTotal": 6,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "conta",
+          "description": "CAPA S26 - 5/6",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "itau",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 5,
+          "installmentTotal": 6,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "total",
+          "description": "CAPA S26 - 5/12",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 5,
+          "installmentTotal": 12,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "nome",
+          "description": "CAPA S26 PRO - 5/6",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 5,
+          "installmentTotal": 6,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "app",
+          "description": "CAPA S26",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": "z",
+          "installmentNumber": 5,
+          "installmentTotal": 6,
+          "recurrenceId": null,
+          "source": "sheet"
+        }
+      ]
+    },
+    "expected": [
+      "s4",
+      "s5",
+      "s6"
+    ]
+  },
+  {
+    "fn": "followingInSeries",
+    "name": "planilha: parcelas antecipadas no mesmo mês entram",
+    "input": {
+      "tx": {
+        "id": "e2",
+        "description": "Emprestimo  3",
+        "amountCents": 100,
+        "type": "expense",
+        "competence": "2026-12",
+        "date": null,
+        "accountId": "nu",
+        "categoryId": null,
+        "status": "pending",
+        "paidAt": null,
+        "planId": null,
+        "installmentNumber": 2,
+        "installmentTotal": 60,
+        "recurrenceId": null,
+        "source": "sheet"
+      },
+      "transactions": [
+        {
+          "id": "e1",
+          "description": "EMPRESTIMO 3",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-11",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 1,
+          "installmentTotal": 60,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "e2",
+          "description": "Emprestimo  3",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 2,
+          "installmentTotal": 60,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "e30",
+          "description": "EMPRESTIMO 3",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 30,
+          "installmentTotal": 60,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "e4",
+          "description": "EMPRESTIMO 3",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 4,
+          "installmentTotal": 60,
+          "recurrenceId": null,
+          "source": "sheet"
+        }
+      ]
+    },
+    "expected": [
+      "e2",
+      "e30",
+      "e4"
+    ]
+  },
+  {
+    "fn": "followingInSeries",
+    "name": "avulso não tem próximos",
+    "input": {
+      "tx": {
+        "id": "u1",
+        "description": "Uber",
+        "amountCents": 100,
+        "type": "expense",
+        "competence": "2026-12",
+        "date": null,
+        "accountId": "nu",
+        "categoryId": null,
+        "status": "pending",
+        "paidAt": null,
+        "planId": null,
+        "installmentNumber": null,
+        "installmentTotal": null,
+        "recurrenceId": null,
+        "source": "sheet"
+      },
+      "transactions": [
+        {
+          "id": "u1",
+          "description": "Uber",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": null,
+          "installmentTotal": null,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "u2",
+          "description": "Uber",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": null,
+          "installmentTotal": null,
+          "recurrenceId": null,
+          "source": "sheet"
+        }
+      ]
+    },
+    "expected": [
+      "u1"
+    ]
+  },
+  {
+    "fn": "followingInSeries",
+    "name": "parcela única não é série",
+    "input": {
+      "tx": {
+        "id": "x1",
+        "description": "Show",
+        "amountCents": 100,
+        "type": "expense",
+        "competence": "2026-12",
+        "date": null,
+        "accountId": "nu",
+        "categoryId": null,
+        "status": "pending",
+        "paidAt": null,
+        "planId": null,
+        "installmentNumber": 1,
+        "installmentTotal": 1,
+        "recurrenceId": null,
+        "source": "sheet"
+      },
+      "transactions": [
+        {
+          "id": "x1",
+          "description": "Show",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2026-12",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 1,
+          "installmentTotal": 1,
+          "recurrenceId": null,
+          "source": "sheet"
+        },
+        {
+          "id": "x2",
+          "description": "Show",
+          "amountCents": 100,
+          "type": "expense",
+          "competence": "2027-01",
+          "date": null,
+          "accountId": "nu",
+          "categoryId": null,
+          "status": "pending",
+          "paidAt": null,
+          "planId": null,
+          "installmentNumber": 1,
+          "installmentTotal": 1,
+          "recurrenceId": null,
+          "source": "sheet"
+        }
+      ]
+    },
+    "expected": [
+      "x1"
+    ]
+  }
+]
