@@ -1,0 +1,7 @@
+{
+  "FIREBASE_API_KEY": "demo",
+  "FIREBASE_APP_ID": "1:1:android:1",
+  "FIREBASE_SENDER_ID": "1",
+  "FIREBASE_PROJECT_ID": "demo-helpix",
+  "EMULATOR_HOST": "10.0.2.2"
+}

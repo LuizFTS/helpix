@@ -75,7 +75,7 @@ service cloud.firestore {
 
 ## Migração da planilha
 
-Exportar só a aba `DB` em CSV e importar com um script em Go. As outras abas (`EMPRESTIMO PALIO`, `FINANCIAMENTO`, `Página4`) precisam ser analisadas antes; `Cópia de DB` não deve ser importada.
+Exportar só a aba `DB` em CSV e importar com um script em Go. As outras abas (`EMPRESTIMO`, `FINANCIAMENTO`, `Página4`) precisam ser analisadas antes; `Cópia de DB` não deve ser importada.
 
 | Problema na planilha | Tratamento |
 | --- | --- |
@@ -85,7 +85,7 @@ Exportar só a aba `DB` em CSV e importar com um script em Go. As outras abas (`
 | `CATEGORIA` com `FIXA` ou `PARCELA` | Converter em tipo de recorrência e deixar a categoria vazia. |
 | Parcelas sem `F` e `G` | Importar como lançamentos avulsos e agrupar depois, com revisão manual. |
 | Fórmulas como `=4*2,99` | Exportar o valor calculado. |
-| Coluna `J` com `OK` | Mapear para `status`, depois de confirmar o significado. |
+| Coluna `J` com `OK` | Desconsiderar na importação. |
 
 O script deve usar um ID determinístico por linha, para poder rodar várias vezes sem duplicar. A migração só está aceita quando o total de **cada mês e banco** bater com a planilha até o centavo.
 
@@ -187,8 +187,8 @@ A estimativa considera uma pessoa com cerca de 8 a 10 horas por semana e soma **
 
 ## A confirmar
 
-- [ ] De onde vêm os valores de **Pago** e **Restante** na visualização atual?
-- [ ] O `OK` da coluna `J` significa pago, conferido ou outra coisa?
+- [x] De onde vêm os valores de **Pago** e **Restante** na visualização atual? Do status de cada lançamento.
+- [x] O `OK` da coluna `J` significa pago, conferido ou outra coisa? Pode ser desconsiderado.
 - [ ] O que há nas abas de empréstimo e financiamento que precisa ir para o app?
-- [ ] Qual é o sistema do desktop: Windows, Linux ou macOS?
+- [x] Qual é o sistema do desktop: Windows, Linux ou macOS? Só Windows.
 - [ ] Enviar o código do Apps Script para validar as regras de cálculo.
